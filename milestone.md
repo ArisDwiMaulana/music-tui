@@ -8,10 +8,10 @@
 - [x] Tes `mpv --no-video` pada satu URL.
 
 ### M1: Kerangka proyek dan TUI kosong
-- [ ] `cargo new tui-music`, tambahkan dependensi dengan versi terpin, buat `.gitignore`.
-- [ ] Setup terminal, panic hook, dan restore terminal.
-- [ ] Layout tiga area: sidebar playlist, daftar utama, bar now playing.
-- [ ] Event loop (keyboard + tick).
+- [x] `cargo new tui-music`, tambahkan dependensi dengan versi terpin, buat `.gitignore`.
+- [x] Setup terminal, panic hook, dan restore terminal.
+- [x] Layout tiga area: sidebar playlist, daftar utama, bar now playing.
+- [x] Event loop (keyboard + tick).
 
 **Selesai jika:** aplikasi tampil dan keluar dengan `Ctrl+C` tanpa merusak terminal; fmt, clippy, build bersih.
 

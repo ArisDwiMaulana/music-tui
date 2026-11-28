@@ -1,0 +1,9 @@
+[package]
+name = "music-tui"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Pinned exact: ratatui/crossterm break APIs between minor versions.
+crossterm = "=0.29.0"
+ratatui = "=0.30.2"
