@@ -16,12 +16,12 @@
 **Selesai jika:** aplikasi tampil dan keluar dengan `Ctrl+C` tanpa merusak terminal; fmt, clippy, build bersih.
 
 ### M2: Pencarian (Jamendo lalu YouTube)
-- [ ] `jamendo.rs`: request dan parsing ke `Vec<Track>`.
-- [ ] `youtube.rs`: panggil yt-dlp, parsing JSON, bangun URL watch.
-- [ ] `search/mod.rs`: fallback chain, timeout, penanganan error.
-- [ ] Kolom search di UI dan daftar hasil berlabel sumber.
-- [ ] Indikator "mencari..." tanpa membekukan UI.
-- [ ] Unit test untuk parsing dan fallback (dengan fixture).
+- [x] `jamendo.rs`: request dan parsing ke `Vec<Track>`.
+- [x] `youtube.rs`: panggil yt-dlp, parsing JSON, bangun URL watch.
+- [x] `search/mod.rs`: fallback chain, timeout, penanganan error.
+- [x] Kolom search di UI dan daftar hasil berlabel sumber.
+- [x] Indikator "mencari..." tanpa membekukan UI.
+- [x] Unit test untuk parsing dan fallback (dengan fixture).
 
 **Selesai jika:** query yang ada di Jamendo menampilkan hasil Jamendo; query yang tidak ada jatuh ke YouTube dan tetap menampilkan hasil; test lolos.
 

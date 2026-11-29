@@ -1,5 +1,6 @@
 mod app;
 mod event;
+mod search;
 mod ui;
 
 use std::io;
@@ -10,21 +11,27 @@ use event::Event;
 
 const TICK: Duration = Duration::from_millis(250);
 
-fn main() -> io::Result<()> {
+#[tokio::main]
+async fn main() -> io::Result<()> {
+    let client = reqwest::Client::builder()
+        .timeout(Duration::from_secs(10))
+        .build()
+        .map_err(io::Error::other)?;
+
     // Raw mode, alternate screen, and the panic hook that restores them.
     let mut terminal = ratatui::init();
-    let result = run(&mut terminal);
+    let result = run(&mut terminal, App::new(client));
     ratatui::restore();
     result
 }
 
-fn run(terminal: &mut ratatui::DefaultTerminal) -> io::Result<()> {
-    let mut app = App::default();
+fn run(terminal: &mut ratatui::DefaultTerminal, mut app: App) -> io::Result<()> {
     while !app.should_quit {
+        app.poll();
         terminal.draw(|frame| ui::draw(frame, &app))?;
         match event::next(TICK)? {
             Event::Key(key) => app.on_key(key),
-            // Tick exists so async updates (M2+) can land without blocking input.
+            // Tick keeps the loop responsive to finished searches.
             Event::Tick => {}
         }
     }
