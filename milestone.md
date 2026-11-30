@@ -26,10 +26,10 @@
 **Selesai jika:** query yang ada di Jamendo menampilkan hasil Jamendo; query yang tidak ada jatuh ke YouTube dan tetap menampilkan hasil; test lolos.
 
 ### M3: Pemutaran dasar lewat mpv
-- [ ] `player.rs`: jalankan mpv, sambungkan IPC (modul per platform).
-- [ ] Perintah play, pause, stop.
-- [ ] Enter pada hasil memutar lagu (Jamendo maupun YouTube).
-- [ ] mpv berhenti bersih saat keluar dan saat panic.
+- [x] `player.rs`: jalankan mpv, sambungkan IPC (modul per platform).
+- [x] Perintah play, pause, stop.
+- [x] Enter pada hasil memutar lagu (Jamendo maupun YouTube).
+- [x] mpv berhenti bersih saat keluar dan saat panic.
 
 **Selesai jika:** suara terputar dari kedua sumber, `Space` menjeda dan melanjutkan, tidak ada proses mpv yatim setelah aplikasi keluar.
 

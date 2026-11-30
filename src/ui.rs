@@ -1,7 +1,7 @@
 use ratatui::Frame;
 use ratatui::layout::{Constraint, Layout, Position};
 use ratatui::style::{Color, Style};
-use ratatui::widgets::{Block, List, ListItem, Paragraph};
+use ratatui::widgets::{Block, List, ListItem, ListState, Paragraph};
 
 use crate::app::App;
 
@@ -32,10 +32,14 @@ pub fn draw(frame: &mut Frame, app: &App) {
             ))
         })
         .collect();
-    frame.render_widget(
+    let mut state = ListState::default();
+    state.select((!app.results.is_empty()).then_some(app.selected));
+    frame.render_stateful_widget(
         List::new(items)
+            .highlight_style(Style::new().reversed())
             .block(Block::bordered().title(format!(" Results ({}) ", app.results.len()))),
         list,
+        &mut state,
     );
 
     let search_title = if app.searching {
@@ -55,8 +59,17 @@ pub fn draw(frame: &mut Frame, app: &App) {
         ));
     }
 
+    let now = match &app.current {
+        Some(track) => format!(
+            "{} {} — {}",
+            if app.paused { "▶" } else { "⏸" },
+            track.title,
+            track.artist
+        ),
+        None => "— tidak ada lagu —".to_string(),
+    };
     frame.render_widget(
-        Paragraph::new("— tidak ada lagu —").block(Block::bordered().title(" Now Playing ")),
+        Paragraph::new(now).block(Block::bordered().title(" Now Playing ")),
         player,
     );
 
